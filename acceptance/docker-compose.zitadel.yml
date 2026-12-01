@@ -5,7 +5,7 @@ services:
     image: postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d
     environment: { POSTGRES_USER: zitadel, POSTGRES_PASSWORD: zitadel, POSTGRES_DB: zitadel }
   zitadel:
-    image: ghcr.io/zitadel/zitadel:latest@sha256:169179455987c52d89c6c719bcd2871d6797e8a8df7c44396cd96d34eec56363
+    image: ghcr.io/zitadel/zitadel:latest@sha256:8afcc157c0b9ba233cfe73fbd10903f35cc89c7ba6c926cd3992696046167b0c
     command: 'start-from-init --masterkey "MasterkeyNeedsToHave32Characters" --tlsMode disabled'
     environment:
       ZITADEL_DATABASE_POSTGRES_HOST: db
