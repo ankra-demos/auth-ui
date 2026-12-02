@@ -161,13 +161,11 @@ jobs:
         #   GHSA-qwww-vcr4-c8h2 (react-router RSC CSRF) — fixed by the v8.3.0 upgrade.
         # If a NEW transitive advisory appears with no override-compatible fix, add its
         # GHSA id to the scripts/pnpm-audit.sh arguments here as a temporary measure and open a remediation follow-up.
-        # Ignored until 2026-12-01, or until picomatch ships a release past 4.0.7, whichever comes first:
-        #   GHSA-fc5q-39xc-vjpf (picomatch ReDoS, https://github.com/advisories/GHSA-fc5q-39xc-vjpf), no patched
-        #   release. Holds only while no code passes user-supplied strings to picomatch/micromatch/globby as
-        #   patterns. Upstream fixes: https://github.com/micromatch/picomatch/pull/254,
-        #   https://github.com/micromatch/picomatch/pull/246, https://github.com/micromatch/picomatch/pull/194
+        # ws 7.5.14 came from an in-range lock update, NO override: cypress's
+        # chrome-remote-interface accepts ws ^7.2.0 (dev-only), fixing GHSA-37g9-w4hg-h9qr (high).
+        # GHSA-fc5q-39xc-vjpf (picomatch ReDoS) is no longer reported, so its ignore is gone.
         # Append =YYYY-MM-DD to an id to make its ignore lapse on that date; scripts/pnpm-audit.test.sh covers this.
-        run: scripts/pnpm-audit.sh GHSA-fc5q-39xc-vjpf=2026-12-01
+        run: scripts/pnpm-audit.sh
       - name: Generate SBOM (CycloneDX)
         # cdxgen 11 can't parse pnpm 12's two-document lockfile (YAML MULTIPLE_DOCS).
         run: pnpm dlx @cyclonedx/cdxgen@12.9.3 -t js -o sbom.cdx.json --spec-version 1.5
